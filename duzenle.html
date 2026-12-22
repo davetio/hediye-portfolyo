@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hediye Urfan · Portfolyoyu düzenle</title>
+<link rel="icon" href="sprites/idle.png">
+<link rel="stylesheet" href="duzenle.css">
+</head>
+<body>
+<main>
+<header><img src="sprites/idle.png" alt=""><div><a href="index.html" target="_blank" rel="noopener">Oyunu aç ↗</a><h1>Portfolyomu düzenle</h1></div></header>
+<nav aria-label="Bölümler"><button data-view="bio">Hakkımda ve CV</button><button data-view="art">Eserler</button><button data-view="events">Gökyüzü</button></nav>
+<form id="editor">
+<section id="bio"><h2>Karakterin konuşma balonu</h2>
+<p>Mezun olduğunda eğitim cümleni buradan değiştirebilirsin. Okul ve durum satırları özgeçmişinde de birlikte görünür.</p>
+<div id="profile"></div>
+</section>
+<section id="art" hidden>
+<h2>Vitrinler ve sergilenen afişler</h2>
+<div class="row"><label>Bölüm<select id="collection"></select></label><label>Çalışma<select id="piece"></select></label></div>
+<button id="add" type="button">+ Eser ekle</button>
+<article id="editWork"></article>
+</section>
+<section id="events" hidden><h2>Balon yolculuğu</h2><p>Başlıkları ve iki satırlık açıklamaları kısa tut. İlk iki durak özgeçmişinde de yer alır.</p><div id="stops"></div></section>
+</form>
+<footer>
+<div class="controls"><button id="save">Klasöre kaydet</button><button id="download">icerik.js indir</button></div>
+<p role="status" id="status">Düzenlemeler bu sayfada kalır. Kalıcı olması için kaydet.</p>
+</footer>
+<details><summary>Nasıl kaydederim?</summary>
+<p>Bilgisayarında Edge veya Chrome ile <b>duzenle.html</b> dosyasını aç. “Klasöre kaydet” düğmesinden içinde <b>index.html</b> olan <b>Hediye-Macera</b> klasörünü seç. Sadece <b>icerik.js</b> güncellenir. Oyunu yenilediğinde yeni içeriği görürsün.</p>
+<p>Klasöre erişim yoksa “icerik.js indir” ile güncel dosyayı al. İndirdiğin dosyanın adı tam olarak <b>icerik.js</b> olmalı. Bu dosyayı <b>Hediye-Macera</b> klasöründeki aynı adlı dosyanın yerine koy. Önce eski dosyanın bir kopyasını saklayabilirsin.</p>
+<p>Eklediğin görseller içerik dosyasına dahil edilir. Video eklersen MP4 dosyasını kendin <b>assets</b> içine kopyala. Siteyi ileride yayımlarsan güncel içerik dosyasını ve yeni videoları sunucuna da yüklemen gerekir. Bu ekran internete yükleme yapmaz.</p></details>
+</main>
+<script src="icerik.js"></script><script src="duzenle.js"></script></body></html>
