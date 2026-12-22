@@ -14,9 +14,20 @@ function cover(key,item,index){
 }
 book.albums.posters.slice(0,3).forEach((item,i)=>cover('posters',item,i));
 book.shops.forEach(([id],n)=>book.albums[id].slice(0,displayCount(n)).forEach((item,i)=>cover(id,item,i)));
-loading.push(document.fonts.load('48px Nerina'),document.fonts.load('46px Deniz'));
+const alphabet='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZabcçdefgğhıijklmnoöprsştuüvyz';
+let nerinaLoaded=false,outlineLoaded=false;
+async function loadFace(family){
+ const font='400 58px "'+family+'"';
+ try{
+  const faces=await document.fonts.load(font,alphabet);
+  await document.fonts.ready;
+  if(faces.length&&faces.every(face=>face.status==='loaded')&&document.fonts.check(font,alphabet))return true;
+ }catch(error){console.error('Nerina yüklenemedi',family,error)}
+ return false
+}
+loading.push(loadFace('Nerina').then(ok=>nerinaLoaded=ok),loadFace('Deniz').then(ok=>outlineLoaded=ok));
 let pos=0,dir=1,last=0,speed=0,lastMove=0,steps=0,prevDepth=0,burst=0,jumpTime=-5;
-let sound=false,synth,ready=false,stage=0,scrollUnit=1,holdKey=0,travel=null;
+let ready=false,stage=0,scrollUnit=1,holdKey=0,travel=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const names=['İstanbul','Nerina','Tasarım Sokağı','Gökyüzü','İletişim'];
 const labels={posters:'Sergilenen afişleri incele',font:'Nerina yazı tipini dene',start:'Başa dön',next0:'İkinci sergiye yüksel',next1:'Gönüllülük çalışmalarına yüksel',next2:'İletişime git',contact:'CV ve iletişim'};
@@ -36,18 +47,7 @@ function hotspot(id,x,y,w,h){
  pts.add(id);el.hidden=false;el.style.cssText='left:'+left+'px;top:'+top+'px;width:'+w*scale+'px;height:'+h*scale+'px';
  let d=abs(X-(x+w/2));if(!nearest||d<nearest.d)nearest={id,d}
 }
-function beep(hz,len=.18,vol=.06,wait=0){
- if(!sound||!synth)return;
- let note=synth.createOscillator(),env=synth.createGain(),s=synth.currentTime+wait;
- note.type='sine';note.frequency.value=hz;env.gain.setValueAtTime(.001,s);
- env.gain.exponentialRampToValueAtTime(vol,s+.018);env.gain.exponentialRampToValueAtTime(.0001,s+len);
- note.connect(env);env.connect(synth.destination);note.start(s);note.stop(s+len+.01)
-}
-$('#sound').onclick=()=>{
- sound=!sound;
- if(sound){synth??=new AudioContext();synth.resume();beep(523);beep(784,.32,.06,.1)}
- $('#sound').setAttribute('aria-pressed',sound);$('#sound').setAttribute('aria-label',sound?'Sesi kapat':'Sesi aç')
-};
+const beep=initAudio($('#sound'),inside);
 function esc(s){
  const el=document.createElement('span');el.textContent=String(s);return el.innerHTML.replaceAll('"','&quot;')
 }
@@ -57,6 +57,7 @@ function film(file,poster=''){
 }
 let albumId=null,slide=0,zoomImage=null;
 function gallery(id,index=0){
+ inside.querySelector('video')?.pause();
  albumId=id;
  const items=book.albums[id];
  slide=(index+items.length)%items.length;
@@ -114,7 +115,13 @@ function show(id){
   }
  }else if(id==='font'){
   inside.innerHTML=article('Nerina','<p>Deniz kabuklarını ve halat kıvrımlarını harflere taşıdım. Kendi kelimeni dene.</p><input id="try" aria-label="Yazı önizleme metni" maxlength="32" value="İstanbul"><output id="sample">İstanbul</output><div class="inline"><button id="switch" class="pill">Konturu göster</button></div>'+film('assets/nerina.mp4')+'<img src="assets/nerina-afis.webp" loading="lazy" alt="Nerina yazı karakteri afişi">');
-  $('#try').oninput=e=>$('#sample').textContent=e.target.value||'Nerina';
+  $('#try').oninput=e=>$('#sample').textContent=e.target.value.normalize('NFC')||'Nerina';
+  if(!nerinaLoaded){
+   $('#try').disabled=true;
+   $('#sample').textContent='';
+   $('#try').value='Nerina yüklenemedi. Sayfayı yenileyebilirsin.';
+  }
+  $('#switch').disabled=!nerinaLoaded||!outlineLoaded;
   $('#switch').onclick=e=>{let on=$('#sample').classList.toggle('outline');e.target.textContent=on?'Dolu harfleri göster':'Konturu göster'}
  }else gallery(id);
  panel.classList.toggle('gallery',!!albumId);
@@ -126,7 +133,7 @@ panel.addEventListener('keydown',e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();gallery(albumId,slide+(e.key==='ArrowLeft'?-1:1))}
 });
 function closePanel(){panel.close()}
-panel.onclose=()=>{albumId=null;if(zoomImage){zoomImage.remove();zoomImage=null}inside.replaceChildren();document.documentElement.style.overflow='';holdKey=0;if(dirty){dirty=false;resize()}};
+panel.onclose=()=>{inside.querySelector('video')?.pause();albumId=null;if(zoomImage){zoomImage.remove();zoomImage=null}inside.replaceChildren();document.documentElement.style.overflow='';holdKey=0;if(dirty){dirty=false;resize()}};
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel()}};
 $('#close').onclick=closePanel;
 $('#guide').onclick=$('#place').onclick=()=>show('map');
@@ -258,4 +265,4 @@ function tick(ts){
  }
  requestAnimationFrame(tick)
 }
-Promise.allSettled(loading).then(()=>{resize();ready=true;lastMove=-1;requestAnimationFrame(tick)});
+Promise.all(loading).then(()=>{resize();ready=true;lastMove=-1;requestAnimationFrame(tick)});

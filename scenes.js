@@ -250,8 +250,10 @@ function ocean(){
   for(let j=0;j<13;j++){
    let ang=j*.94;star(380*cos(ang),172*sin(ang),8+5*sin(t*2+j))
   }
-  txt('NERINA',0,19,155,'#075076',400,'Nerina',730);
-  txt('NERINA',0,8,155,'#fff6ce',400,'Nerina',730);
+  if(nerinaLoaded){
+   txt('NERINA',0,19,155,'#075076',400,'Nerina',730);
+   txt('NERINA',0,8,155,'#fff6ce',400,'Nerina',730);
+  }
   txt('Denizden ilham alan yazı karakterim',0,111,27,'#b9fafa',700);
   end();
   let by=1303+ss*127;action('font',nerina,by+42,'Yazı tipini dene',min(1,W/510));
@@ -260,8 +262,12 @@ function ocean(){
   let u=nerina+(j?1:-1)*max(745,view*.57);
   if(abs(u-X)>W*.5+400)continue;
   group(u,1378,min(1,W/670));
-  const alpha=j?'Aa   Şş   Öö':'Çç   Ğğ   Üü';
-  for(let i=0;i<3;i++){let b=(i-1)*162,d=43*sin(t*.81+i*2);dot(b,d,77,'#8affff21','#bdfbff77',3);txt(alpha.slice(i*5,i*5+2),b,d,58,white,400,j?'Deniz':'Nerina')}
+  const pairs=j?['Aa','Şş','Öö']:['Çç','Ğğ','Üü'];
+  pairs.forEach((pair,i)=>{
+   const b=(i-1)*162,d=43*sin(t*.81+i*2);
+   dot(b,d,77,'#8affff21','#bdfbff77',3);
+   if(nerinaLoaded)txt(pair,b,d,58,white,400,'Nerina')
+  });
   end()
  }
  end()
