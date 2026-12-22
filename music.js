@@ -1,11 +1,13 @@
 'use strict';
 
 // Boğaz'da Akşamüstü · 32 ölçü. Tek bir ses saati, sahnelerden bağımsız.
-function initAudio(button, container) {
+function initAudio(buttons, container) {
  const url='assets/bogazda-aksamustu.mp3';
  const AudioEngine=window.AudioContext||window.webkitAudioContext;
  const local=location.protocol==='file:';
- let context,output,music,track,muted=false,quiet=false;
+ let context,output,music,track,muted=true,quiet=false;
+ let mode='welcome';
+ const silent={welcome:true,game:false,classic:true};
  // Fetching never starts playback. Decode only after a gesture.
  const bytes=local?null:fetch(url).then(response=>{
   if(!response.ok)throw new Error('HTTP '+response.status);
@@ -15,8 +17,10 @@ function initAudio(button, container) {
  function level(){return quiet?.044:.29}
  function indicate(){
   const on=!muted&&context?.state==='running';
-  button.setAttribute('aria-pressed',String(on));
-  button.setAttribute('aria-label',on?'Sesi kapat':'Sesi aç')
+  buttons.forEach(button=>{
+   button.setAttribute('aria-pressed',String(on));
+   button.setAttribute('aria-label',on?'Sesi kapat':'Sesi aç')
+  })
  }
  async function loop(){
   try{
@@ -67,7 +71,7 @@ function initAudio(button, container) {
   indicate()
  }
  function firstGesture(event){
-  if(muted||button.contains(event.target)||event.ctrlKey||event.metaKey||event.altKey)return;
+  if(muted||event.target.closest?.('.sound, [data-mode]')||event.ctrlKey||event.metaKey||event.altKey)return;
   if(context?.state==='running'&&(!local||!track.paused))return;
   start()
  }
@@ -75,15 +79,19 @@ function initAudio(button, container) {
   document.addEventListener(name,firstGesture,{capture:true,passive:true})
  }
 
- button.onclick=()=>{
-  muted=!muted&&context?.state==='running';
+ function applySound(){
+  muted=silent[mode];
   if(!muted)start();
-  if(!context)return;
+  if(!context){indicate();return}
   output.gain.setTargetAtTime(muted?0:1,context.currentTime,.018);
   if(local)localLevel();
-  if(!muted){beep(523);beep(784,.32,.06,.1)}
   indicate()
- };
+ }
+ buttons.forEach(button=>button.onclick=()=>{
+  silent[mode]=!muted&&context?.state==='running';
+  applySound();
+  if(!muted){beep(523);beep(784,.32,.06,.1)}
+ });
 
  // Media events do not bubble. Also restore the mix when a slide is replaced.
  function syncVideo(){
@@ -106,5 +114,5 @@ function initAudio(button, container) {
   env.gain.exponentialRampToValueAtTime(vol,s+.018);env.gain.exponentialRampToValueAtTime(.0001,s+len);
   note.connect(env);env.connect(output);note.start(s);note.stop(s+len+.01)
  }
- return beep
+ return {beep,setMode(next){mode=next;applySound()}}
 }

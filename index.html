@@ -6,22 +6,95 @@
 <meta name="theme-color" content="#62d6fa">
 <title>Hediye Urfan • İstanbul'dan bir tasarım yolculuğu</title>
 <link rel="icon" href="sprites/idle.png">
-<link rel="preload" href="assets/nerina.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portfolyo.css">
 </head>
-<body>
-<main id="game" aria-label="Hediye Urfan, görsel iletişim tasarımı portfolyosu">
-<canvas id="world" aria-label="İstanbul sahilinden başlayan macera. Kaydırarak veya yön tuşlarıyla ilerle. Boşlukla zıpla."></canvas>
+<body data-view="welcome">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="pad" viewBox="0 0 48 48">
+  <path d="M24 15C24 6 35 12 35 4" stroke-width="3"/>
+  <path d="M17 13h14c7 0 9 5 11 13l2 10c1 7-6 9-10 4l-6-7h-8l-6 7c-4 5-11 3-10-4l2-10c2-8 4-13 11-13Z" fill="#ff756c"/>
+  <path d="M10 24q1-8 7-8h14q5 0 6 4" stroke="#ffb590"/>
+  <path d="M12 24h9m-4.5-4.5v9" stroke-width="3.7"/>
+  <circle cx="30" cy="26" r="2.8" fill="#fff8e3"/><circle cx="36" cy="21" r="2.8" fill="#fff8e3"/>
+ </symbol>
+ <symbol id="folio" viewBox="0 0 48 48">
+  <rect x="16" y="6" width="16" height="10" rx="4" fill="#fff9df"/>
+  <rect x="4" y="13" width="40" height="29" rx="5" fill="#e5783f"/>
+  <path d="M4 22q0 6 20 6t20-6v-5q0-5-5-5H9q-5 0-5 5Z" fill="#ffb749"/>
+  <path d="M10 16h25" stroke="#ffdb83"/><rect x="20" y="24" width="8" height="9" rx="2" fill="#fff9df"/>
+ </symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="bloom" viewBox="0 0 48 48">
+  <path d="M16 14C12 0 36 0 32 14C45 6 52 29 37 29C49 40 26 51 24 36C22 51-1 40 11 29C-4 29 3 6 16 14Z" fill="#ff7278"/>
+  <circle cx="24" cy="23" r="7" fill="#ffda51"/>
+ </symbol>
+ <symbol id="speaker" viewBox="0 0 32 32"><path d="M4 12H9L16 6V26L9 20H4Z" fill="currentColor"/></symbol>
+</svg>
+<main id="welcome" aria-labelledby="greeting">
+ <canvas class="signature" width="1400" height="820" role="img" aria-label="Hediye Urfan • Görsel İletişim Tasarımı"></canvas>
+ <div class="invitation">
+  <div class="host"><img src="sprites/idle.png" alt="Hediye’nin oyun karakteri" fetchpriority="high"></div>
+  <div class="speech">
+   <svg class="flower" aria-hidden="true"><use href="#bloom"/></svg>
+   <h1 id="greeting">Hoş geldin!</h1>
+   <p>Her tasarımın bir hikâyesi var.<br>Benimkini nasıl keşfetmek istersin?</p>
+   <button type="button" class="choice" data-mode="game">
+    <svg aria-hidden="true"><use href="#pad"/></svg>
+    <span><strong>Dünyamı Keşfet</strong><small>Etkileşimli portfolyo deneyimi.</small></span>
+    <svg aria-hidden="true"><use href="#arrow"/></svg>
+   </button>
+   <button type="button" class="choice" data-mode="classic">
+    <svg aria-hidden="true"><use href="#folio"/></svg>
+    <span><strong>Portfolyomu İncele</strong><small>Klasik portfolyo deneyimi.</small></span>
+    <svg aria-hidden="true"><use href="#arrow"/></svg>
+   </button>
+  </div>
+ </div>
+</main>
+<main id="game" aria-label="Hediye Urfan, görsel iletişim tasarımı portfolyosu" inert>
+<canvas id="world" aria-label="İstanbul sahilinden başlayan macera. Kaydırarak veya sağ ve sol oklarla ilerle. Yukarı okla zıpla veya yukarı yüz."></canvas>
 <div id="spots"></div>
 <header>
 <button id="place" aria-label="Bulunduğun yer ve sahne seçimi"><svg viewBox="0 0 32 36"><path d="M16 33S3 21 3 14a13 13 0 0 1 26 0Q29 21 16 33Z" fill="#ff6a60"/><circle cx="16" cy="14" r="5" fill="#fff7de"/></svg><span>İstanbul</span></button>
 <div class="tools">
-<button id="sound" class="circle" aria-label="Sesi aç" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M4 12H9L16 6V26L9 20H4Z" fill="currentColor"/><path class="off" d="m21 13 7 7m0-7-7 7"/><path class="on" d="M21 11q5 5 0 10m4-14q9 9 0 18"/></svg></button>
+<button class="pill mode" data-mode="classic"><svg aria-hidden="true"><use href="#folio"/></svg>Portfolyomu İncele</button>
+<button id="sound" class="circle sound" aria-label="Sesi aç" aria-pressed="false"><svg viewBox="0 0 32 32"><use href="#speaker"/><path class="off" d="m21 13 7 7m0-7-7 7"/><path class="on" d="M21 11q5 5 0 10m4-14q9 9 0 18"/></svg></button>
 <button id="guide" class="circle" aria-label="Yol haritası"><svg viewBox="0 0 32 32"><path d="M3 7l9-4 8 4 9-4v22l-9 4-8-4-9 4z" fill="#ffce67"/><path d="M12 3v22l8 4V7Z" fill="#ff9374"/><path d="M6 18l3-2m6-1 2 1m6-3 3-2" stroke-width="2"/></svg></button>
 </div>
 </header>
 <button id="hint"><svg viewBox="0 0 26 32"><rect x="4" y="2" width="18" height="28" rx="9"/><path d="M13 8v5"/></svg><span>İlerlemek için kaydır</span><svg viewBox="0 0 25 32"><path d="m6 9 7 6 7-6m-14 8 7 6 7-6"/></svg></button>
+<button id="rise" class="circle" aria-label="Zıpla"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
 <div id="progress" aria-hidden="true"><i></i></div>
+</main>
+<main id="classic" hidden>
+ <div class="mast">
+  <div class="wrap">
+   <button class="brand" data-mode="welcome" aria-label="Hediye Urfan, karşılama ekranı"><svg aria-hidden="true"><use href="#bloom"/></svg>Hediye Urfan</button>
+   <nav aria-label="Portfolyo">
+    <a href="#projects">Projeler</a>
+    <a href="#bio">Hakkımda ve CV</a>
+    <a href="#events">Sergiler</a>
+    <a href="#contact">İletişim</a>
+   </nav>
+   <div class="tools">
+    <button class="circle sound" aria-label="Sesi aç" aria-pressed="false"><svg viewBox="0 0 32 32"><use href="#speaker"/><path class="off" d="m21 13 7 7m0-7-7 7"/><path class="on" d="M21 11q5 5 0 10m4-14q9 9 0 18"/></svg></button>
+    <button data-mode="game" class="pill mode"><svg aria-hidden="true"><use href="#pad"/></svg>Dünyamı Keşfet</button>
+   </div>
+  </div>
+ </div>
+ <div class="panorama">
+  <canvas id="coast" aria-hidden="true"></canvas>
+  <h1><canvas class="signature" width="1400" height="820" role="img" aria-label="Hediye Urfan • Görsel İletişim Tasarımı"></canvas></h1>
+ </div>
+ <section class="wrap" id="projects" aria-labelledby="projects-title">
+  <div class="section-heading"><h2 id="projects-title">Projelerim</h2><span id="count" role="status"></span></div>
+  <div id="filters" role="group" aria-label="Proje kategorileri"></div>
+  <div id="pieces"></div>
+ </section>
+ <section id="bio" class="wrap" aria-label="Hakkımda ve CV"></section>
+ <section id="events" class="wrap" aria-labelledby="events-title"></section>
+ <footer id="contact"></footer>
 </main>
 <dialog id="panel" aria-labelledby="title">
 <button class="circle" id="close" aria-label="Kapat"><svg viewBox="0 0 32 32"><path d="M8 8 24 24 M24 8 8 24"/></svg></button>
@@ -29,9 +102,10 @@
 </dialog>
 <script src="icerik.js"></script>
 <script src="art.js"></script>
-<script src="scenes.js?v=2"></script>
+<script src="scenes.js?v=3"></script>
 <script src="sky.js"></script>
-<script src="music.js"></script>
-<script src="game.js?v=2"></script>
+<script src="music.js?v=3"></script>
+<script src="game.js?v=3"></script>
+<script src="portfolyo.js"></script>
 </body>
 </html>

@@ -16,13 +16,14 @@ function layout(){
  heights=[1180,1970,2760,3600];limit=endX+heights.at(-1);
  route=[0,about,posters,leftBank,nerina,rightBank,...works,endX,...heights.map(h=>endX+h)];
  const quality=clamp(scale*zoom,1,small?1.4:1.8);
- const key=[Math.round(W/16),Math.round(quality*10),small].join('/');
+ const key=[Math.round(W/16),Math.round(quality*10),small,mode==='welcome'].join('/');
  if(cacheKey===key)return;
  cacheKey=key;
- logo=layer(700,416,()=>{group(0,21);logoArt();end()},quality);
  landscape=layer(view*2.5+1100,700,panorama,min(quality,1.45));
  grassTile=layer(720,223,groundTexture,quality);
  backTree=layer(615,635,()=>tree(306,630,1,true),quality);
+ if(mode==='welcome')return;
+ logo=layer(700,416,()=>{group(0,21);logoArt();end()},quality);
  reef=layer(900,465,reefArt,quality);
  artStreet=works.map((_,i)=>layer(504,690,()=>shopsArt(i),min(1.5,quality)))
 }
@@ -245,8 +246,10 @@ function ocean(){
   const x=i*48;group(x,sea);shape('M0 0Q12 -11 24 0T48 0V25H0Z','#44ebef');line('M0 0Q12 -11 24 0T48 0','#c6ffef',5);end()
  }
  if(abs(nerina-X)<W/2+500){
-  let ss=min(1,W/850);
-  group(nerina,1291,ss);
+  // Keep the font and its button above the character during an upward stroke.
+  const lift=swimLift*nearType();
+  const ss=min(1,W/850)*(1-.12*lift),centerY=1291-90*lift;
+  group(nerina,centerY,ss);
   for(let j=0;j<13;j++){
    let ang=j*.94;star(380*cos(ang),172*sin(ang),8+5*sin(t*2+j))
   }
@@ -256,7 +259,7 @@ function ocean(){
   }
   txt('Denizden ilham alan yazı karakterim',0,111,27,'#b9fafa',700);
   end();
-  let by=1303+ss*127;action('font',nerina,by+42,'Yazı tipini dene',min(1,W/510));
+  let by=centerY+12+ss*127;action('font',nerina,by+42,'Yazı tipini dene',min(1,W/510));
  }
  for(let j=0;j<2;j++){
   let u=nerina+(j?1:-1)*max(745,view*.57);
