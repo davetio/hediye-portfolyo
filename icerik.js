@@ -228,6 +228,70 @@ window.PORTFOLYO = {
         "assets/sahlab-kimlik.webp"
       ],
       [
+        "GOBİ · Tanıtım afişi ve tişört",
+        "Dersgo’nun maskotu GOBİ’yi öğrencilere tanıtmak için bir afiş hazırladım. GOBİ GO’nun tişört kampanyasında ise karakterin farklı yüz ifadelerini öne çıkardım.",
+        "assets/gobi-tanitim.png",
+        "assets/gobi-tisort.png"
+      ],
+      [
+        "GOBİ GO · Web ve mobil",
+        "Dersgo için GOBİ GO web uygulamasını tasarladım ve geliştirdim. Öğrenciler derslerini planlayabiliyor, odaklanma sürelerini takip edebiliyor ve molalarda GOBİ ile oyun oynayabiliyor.\nhttps://gobigo.tr/",
+        "assets/gobi-go.png",
+        "assets/gobi-go-panel.png",
+        "assets/gobi-go-odak.png",
+        "assets/gobi-go-mobil-giris.jpg",
+        "assets/gobi-go-mobil-panel.jpg",
+        "assets/gobi-go-mobil-plan.jpg",
+        "assets/gobi-go-mobil-odak.jpg",
+        "assets/gobi-go-mobil-oyun.jpg",
+        "assets/gobi-go-mobil-odam.jpg"
+      ],
+      [
+        "English House · 2027 kampanyası",
+        "English House Eskişehir için hazırladığım yeni yıl afişinde kırmızı kurdelelerle kampanya mesajını çerçeveledim. Yeni grupların başlangıç tarihlerini seviyelere göre tek bir tabloda topladım.",
+        "assets/english-house-yilbasi.png"
+      ],
+      [
+        "English House · TYT ve YDT",
+        "Dil sınıfı öğrencilerine yönelik TYT ve YDT hazırlık programının afişini tasarladım. Derslerin başlangıç tarihini lacivert zeminde sarı bir şeritle öne çıkardım.",
+        "assets/english-house-tyt-ydt.png"
+      ],
+      [
+        "English House · Broşür ön yüzü",
+        "Eskişehir’deki bursluluk sınavı için tasarladığım broşürün ön yüzünde sınav günlerini yaş gruplarına göre ayırdım. Başvuru kodunu kayıt duyurusunun yanına yerleştirdim.",
+        "assets/english-house-brosur-on.png"
+      ],
+      [
+        "English House · Broşür arka yüzü",
+        "Bursluluk broşürünün arka yüzünde kurumun eğitim modelini anlattım. Dersleri ve etkinlikleri iki sütuna ayırıp her başlığı bir simgeyle eşleştirdim.",
+        "assets/english-house-brosur-arka.png"
+      ],
+      [
+        "Dersgo Premium · Logo",
+        "Dersgo Premium logosunu tasarlarken sarı amblemin üzerine bir taç yerleştirdim. Premium adını logonun altında, aralıklı büyük harflerle yazdım.",
+        "assets/dersgo-premium.png"
+      ],
+      [
+        "Dersgo Deneme Atölyesi · Logo",
+        "Dersgo Deneme Atölyesi için tasarladığım logoda amblemi bir sınav kâğıdıyla birleştirdim. İşaretli seçenek ve boş dairelerle deneme sınavlarının cevap formuna gönderme yaptım.",
+        "assets/dersgo-deneme-atolyesi.png"
+      ],
+      [
+        "Dersgo · Bursluluk kampanyası",
+        "Dersgo’nun kursa kabul ve bursluluk sınavı için çift taraflı broşür ve başvuru afişi tasarladım. Broşürün ön yüzünde GOBİ’yi açık bir kapıdan geçerken çizdim. Afişte ise başvuru koduna dikkat çekmek için GOBİ’yi kodun yanına yerleştirdim.",
+        "assets/dersgo-brosur-on.png",
+        "assets/dersgo-brosur-arka.png",
+        "assets/dersgo-bursluluk-afisi.png",
+        "assets/dersgo-baski-on.jpg",
+        "assets/dersgo-baski-arka.jpg",
+        "assets/dersgo-stand.jpg"
+      ],
+      [
+        "Dersgo · Testi Kapat, Ritmi Aç!",
+        "Dersgo’nun canlı müzik buluşması için tasarladığım afişte plak iğnesinin yerini bir kurşun kalem aldı. Ders ve müzik arasındaki geçişi markanın mor ve sarı renkleriyle anlattım.",
+        "assets/dersgo-canli-muzik.png"
+      ],
+      [
         "Hivex",
         "Arı kovanından yola çıkarak geliştirdiğim dijital güvenlik markası. Logo eskizlerinden kartvizit, açık hava, promosyon ve web uygulamalarına uzanan bir kimlik çalışması.",
         "assets/hivex.webp",
@@ -332,6 +396,25 @@ window.PORTFOLYO = {
       ]
     ],
     "drawing": [
+      [
+        "GOBİ · Maskot tasarımı",
+        "Dersgo’nun maskotu GOBİ’yi, sırt çantası ve kitaplarıyla derse yetişen meraklı bir öğrenci olarak çizdim. Karakterin önden, yandan ve arkadan görünüşlerini, farklı yüz ifadelerini ve renk paletini hazırladım.",
+        "assets/gobi-kitaplar.png",
+        "assets/gobi-on.png",
+        "assets/gobi-profil.png",
+        "assets/gobi-arka.png",
+        "assets/gobi-ifadeler.png",
+        "assets/gobi-renkler.png"
+      ],
+      [
+        "GOBİ · Çıkartmalar",
+        "GOBİ’nin günlük hayatından 30 anı çizerek bir çıkartma serisi hazırladım. Kitap okurken, deney yaparken ve sınavdan yüz aldığında GOBİ’nin yüz ifadesinin ve beden dilinin nasıl değiştiğini gösterdim.",
+        "assets/gobi-cikartmalar-3.png",
+        "assets/gobi-cikartmalar-1.png",
+        "assets/gobi-cikartmalar-2.png",
+        "assets/gobi-cikartmalar-4.png",
+        "assets/gobi-cikartmalar-5.png"
+      ],
       [
         "Karakterden heykele",
         "Dijitalde tasarladığım karakteri kilden şekillendirip boyadım.",
