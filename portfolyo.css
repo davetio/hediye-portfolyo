@@ -265,3 +265,44 @@ main:focus{outline:none}
  #filters button{font-size:12px;padding:6px 8px}
  #classic .intro h2{font-size:25px}
 }
+
+/* GOBİ GO: 720 × 1600 ekranın yalnızca uygulamaya ait 720 × 1344 bölümü.
+   Galeride ve büyütüldüğünde üstten 166, alttan 90 piksel dışarıda kalır. */
+.gallery .enlarge img[src*="assets/gobi-go-mobil-"],
+#zoomImage img[src*="assets/gobi-go-mobil-"]{
+ width:min(100%,27dvh);
+ height:auto;
+ aspect-ratio:15/28;
+ object-fit:cover;
+ object-position:50% 64.84375%;
+}
+#zoomImage img[src*="assets/gobi-go-mobil-"]{width:min(97vw,50dvh)}
+
+/* Şeffaf çizim ve logoların koyu detaylarını tam ekranda da koru. */
+#zoomImage:has(img[src*="/gobi-"]:not([src*="/gobi-go"],[src*="/gobi-tanitim"],[src*="/gobi-tisort"])),
+#zoomImage:has(img:is([src$="/dersgo-premium.png"],[src$="/dersgo-deneme-atolyesi.png"])){
+ background:#fff9e9;
+}
+
+/* Bu eski paftaların kendi kâğıt rengini kapak kenarlarına kadar devam ettir. */
+#pieces .cover:has(img:is([src$="/kil.webp"],[src$="/rock.webp"])){background:#e7eae9}
+#pieces .cover:has(img[src$="/huzur.webp"]){background:#f7f7f7}
+.cover img:is([src$="/kil.webp"],[src$="/rock.webp"],[src$="/huzur.webp"]){
+ padding:3%;filter:none;
+}
+
+@media(max-width:580px){
+ .albumBar label[data-heading]{grid-template-columns:minmax(0,1fr)}
+ .albumBar label[data-heading]::after{
+  content:attr(data-heading);grid-area:2/1;
+  align-self:center;pointer-events:none;padding:9px 24px 9px 10px;
+  font:800 15px/1.15 "Trebuchet MS",Arial,sans-serif;
+  overflow-wrap:anywhere;text-wrap:balance;
+ }
+ .albumBar label[data-heading] select{
+  grid-area:2/1;height:100%;min-height:40px;color:transparent;
+  appearance:none;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M3 3l5 5 5-5' fill='none' stroke='%2315344d' stroke-width='2'/%3E%3C/svg%3E") right 6px center/14px no-repeat;
+ }
+ .albumBar label[data-heading] option{color:var(--navy)}
+}
