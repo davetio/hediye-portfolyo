@@ -180,11 +180,16 @@ function projectTile(project){
 function buildPortfolio(){
  const projects=catalog();
  const entries=projects.map(projectTile);
+ // Tümü görünümünde Nerina'dan sonra GOBİ ve English House'u göster.
+ // Kategori filtreleri ve vitrinler doğrudan albüm sırasını kullanır.
+ const priority=({id,cover})=>id==='font'?0:/(?:^|\/)assets\/(?:english-house|gobi)-/.test(cover)?1:2;
+ const allEntries=projects.map((project,i)=>({tile:entries[i],rank:priority(project)}))
+  .sort((a,b)=>a.rank-b.rank).map(item=>item.tile);
  const categories=['Tümü',...book.shops.map(([,label])=>label),typeProject.category];
  const filters=$('#filters');
  function filter(category){
   const all=category==='Tümü';
-  const visible=entries.filter((_,i)=>all||projects[i].category===category);
+  const visible=all?allEntries:entries.filter((_,i)=>projects[i].category===category);
   if(!all)visible.sort((a,b)=>Number(b.dataset.album==='posters')-Number(a.dataset.album==='posters'));
   filters.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===category));
   $('#pieces').replaceChildren(...visible);

@@ -82,6 +82,9 @@ function gallery(id,index=0){
  const items=id==='allPosters'?[...book.albums.posters,...book.albums.design]:book.albums[id];
  slide=(index+items.length)%items.length;
  const [heading,caption,...files]=items[slide];
+ // Açıklamanın son satırındaki HTTPS adresini görsellerin üstünde göster.
+ const site=caption.match(/\n(https:\/\/([a-z0-9.-]+)\/?)$/i);
+ const visit=site?'<div class="inline"><a class="pill" style="color:inherit;text-decoration:none" href="'+esc(site[1])+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(site[2])+' sitesini yeni sekmede aç">'+esc(site[2])+' <span aria-hidden="true">↗</span></a></div>':'';
  const category=book.shops.find(pair=>pair[0]===(id==='allPosters'?'design':id))?.[1]||'Sergilenen afişler';
  const movie=files.find(file=>/\.mp4$/i.test(file));
  let indexBar='<div class="albumBar"><button aria-label="Önceki eser" class="step" id="prev">‹</button><label><span>'+esc(category)+' · '+(slide+1)+' / '+items.length+'</span><select aria-label="Eser seç">'+
@@ -95,8 +98,12 @@ function gallery(id,index=0){
   else media+=image
  });
  inside.innerHTML=(items.length>1?indexBar:'')+'<h2 class="visually-hidden" id="title">'+esc(heading)+'</h2>'+
- (items.length===1?'<h3>'+esc(heading)+'</h3>':'')+media+'<p>'+esc(caption)+'</p>'+coverView;
+ (items.length===1?'<h3>'+esc(heading)+'</h3>':'')+visit+media+'<p>'+esc(site?caption.slice(0,site.index):caption)+'</p>'+coverView;
  if(items.length>1){
+  // Yeni çalışmaların uzun başlıkları dar ekranda seçim kutusuna sığsın.
+  if(/(?:^|\/)assets\/(?:dersgo|gobi|english-house)-/.test(files[0])){
+   inside.querySelector('.albumBar label').dataset.heading=heading
+  }
   $('#prev').onclick=()=>gallery(id,slide-1);$('#next').onclick=()=>gallery(id,slide+1);
   inside.querySelector('select').onchange=e=>gallery(id,Number(e.target.value));
   if(focus)inside.querySelector(focus.id?'#'+focus.id:'select').focus({preventScroll:true})
